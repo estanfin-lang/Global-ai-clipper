@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><meta name="description" content="GLOBAL AI CLIPPER - browser video studio">
+<link rel="manifest" href="manifest.webmanifest">
+<title>GLOBAL AI CLIPPER</title>
+<style>
+:root{--bg:#0b1220;--panel:#141f31;--panel2:#1c2a40;--text:#f4f7fb;--muted:#a8b5c8;--line:#2b3a52;--accent:#6d9cff;--good:#4bd49b}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101b2d,#080e18 60%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:22px 18px 14px;position:sticky;top:0;background:#101827ed;backdrop-filter:blur(12px);z-index:3;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.5px;font-size:21px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:850px;margin:auto;padding:16px;display:grid;gap:14px}.hero{padding:18px;border:1px solid #344765;border-radius:20px;background:radial-gradient(circle at 90% 0,#29466e,#18263b 45%,#131e30)}
+h1{font-size:25px;line-height:1.15;margin:0 0 8px}.hero p,.muted{color:var(--muted);line-height:1.5}.tag{display:inline-block;border:1px solid #45638c;border-radius:99px;padding:5px 10px;color:#bcd2ff;font-size:11px;font-weight:700;margin-bottom:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:12px;padding:11px 5px;font-weight:700}.tab.active{background:#243d62;color:white;border-color:#638bd0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px}.card h2{font-size:17px;margin:0 0 5px}.card p{margin:4px 0 12px;color:var(--muted);font-size:13px}
+label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border-radius:11px;border:1px solid #3a4b65;background:#0d1727;color:white;font:inherit}input[type=file]{padding:9px}input[type=range]{padding:0;accent-color:var(--accent)}button{border:0;border-radius:12px;padding:12px 14px;background:var(--accent);color:#071326;font-weight:800;font-size:14px;cursor:pointer}button.secondary{background:#26364e;color:#e7efff;border:1px solid #3b506f}button:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:9px;flex-wrap:wrap}.row>*{flex:1}.preview{width:100%;max-height:330px;background:#05080d;border-radius:13px;margin-top:10px}video,img,canvas{max-width:100%}.hidden{display:none!important}.status{padding:10px 12px;border-radius:10px;background:#102b27;color:#9cf0cb;font-size:13px;margin-top:10px;white-space:pre-wrap}.warning{background:#332919;color:#ffdda0}.small{font-size:12px;color:var(--muted)}.result{padding:12px;background:#0d1727;border:1px solid var(--line);border-radius:12px;margin-top:10px;overflow-wrap:anywhere}.rangegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.footer{text-align:center;color:#8190a5;font-size:11px;padding:10px 20px 28px}
+@media(min-width:700px){main{padding:22px}.hero{padding:26px}}
+</style>
+</head>
+<body>
+<header><div class="brand">GLOBAL <span>AI</span> CLIPPER</div><div class="sub">YOUR FREE BROWSER VIDEO STUDIO</div></header>
+<main>
+<section class="hero"><div class="tag">ANDROID WEB APP · FREE STARTER</div><h1>Turn ideas into<br>shareable videos.</h1><p>Potong video di perangkat, buat video sederhana dari teks atau gambar, lalu siapkan caption untuk Shorts, Reels, dan TikTok.</p></section>
+<nav class="tabs"><button class="tab active" data-tab="clip">✂️ Clipper</button><button class="tab" data-tab="maker">🎬 Video Maker</button><button class="tab" data-tab="social">✨ Caption AI</button></nav>
+
+<section id="clip" class="card panel"><h2>AI Video Clipper</h2><p>Upload video, pilih bagian yang ingin dipotong, lalu ekspor klip. Pemotongan dilakukan lokal di browser.</p>
+<label for="videoFile">Pilih video dari HP</label><input id="videoFile" type="file" accept="video/*">
+<video id="sourceVideo" class="preview hidden" controls playsinline></video>
+<div class="rangegrid"><div><label for="startTime">Mulai (detik)</label><input id="startTime" type="number" min="0" step=".1" value="0"></div><div><label for="endTime">Selesai (detik)</label><input id="endTime" type="number" min="0" step=".1" value="15"></div></div>
+<div class="row" style="margin-top:12px"><button id="setStart" class="secondary">Pakai posisi video sebagai awal</button><button id="setEnd" class="secondary">Pakai posisi video sebagai akhir</button></div>
+<label for="clipName">Nama file hasil</label><input id="clipName" value="global-ai-clip">
+<button id="exportClip" style="width:100%;margin-top:12px" disabled>EXPORT CLIP</button>
+<div id="clipStatus" class="status hidden"></div><a id="clipDownload" class="hidden" download="global-ai-clip.webm">Unduh video hasil</a>
+<div class="small" style="margin-top:10px">Catatan: ekspor memakai format WebM jika didukung browser. Pastikan layar tetap aktif selama proses. Beberapa browser Android membatasi perekaman stream video.</div></section>
+
+<section id="maker" class="card panel hidden"><h2>Video Maker dari Teks / Gambar</h2><p>Membuat video sederhana berbasis kartu teks dan gambar dengan animasi gerak. Ini bukan generator AI text-to-video generatif.</p>
+<label for="posterFile">Pilih gambar (opsional)</label><input id="posterFile" type="file" accept="image/*">
+<img id="posterPreview" class="preview hidden" alt="Pratinjau gambar">
+<label for="videoTitle">Teks utama video</label><textarea id="videoTitle" rows="3" placeholder="Contoh: 10 tempat terindah yang wajib kamu kunjungi"></textarea>
+<label for="videoSub">Teks tambahan</label><input id="videoSub" placeholder="Contoh: Follow untuk video menarik lainnya">
+<div class="row"><div><label for="duration">Durasi (detik)</label><select id="duration"><option>10</option><option>15</option><option>20</option><option>30</option></select></div><div><label for="ratio">Rasio</label><select id="ratio"><option value="9:16">9:16 Shorts/Reels</option><option value="16:9">16:9 YouTube</option><option value="1:1">1:1 Square</option></select></div></div>
+<button id="makeVideo" style="width:100%;margin-top:14px">BUAT VIDEO</button>
+<canvas id="makerCanvas" class="preview hidden"></canvas><div id="makerStatus" class="status hidden"></div><a id="makerDownload" class="hidden" download="global-ai-video.webm">Unduh video</a></section>
+
+<section id="social" class="card panel hidden"><h2>Caption & Hashtag Assistant</h2><p>Buat draft judul, deskripsi, dan hashtag berdasarkan topik. Hasil berupa saran otomatis berbasis template, bukan hasil model AI online.</p>
+<label for="topic">Topik video</label><input id="topic" placeholder="Contoh: hujan deras di kabin, traveling, resep">
+<label for="platform">Platform</label><select id="platform"><option>YouTube Shorts</option><option>Facebook Reels</option><option>TikTok</option></select>
+<label for="language">Bahasa</label><select id="language"><option value="en">English</option><option value="id">Indonesia</option></select>
+<button id="makeCaption" style="width:100%;margin-top:12px">BUAT CAPTION</button><div id="captionResult" class="result hidden"></div><button id="copyCaption" class="secondary hidden" style="width:100%;margin-top:8px">SALIN HASIL</button></section>
+<div class="card"><h2>Yang perlu diketahui</h2><p>Prototype ini memproses file di HP dan tidak mengunggah video ke server. Fitur AI lanjutan seperti deteksi momen viral, transkripsi otomatis, dan text-to-video generatif membutuhkan model tambahan, ruang memori, serta komputasi. Tidak ada biaya tersembunyi atau klaim AI palsu pada versi awal.</p></div>
+</main><div class="footer">GLOBAL AI CLIPPER · Prototype 0.1 · Made for Android browser</div>
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));}));
+let videoURL=null, posterURL=null, posterImg=null;
+$('videoFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(videoURL)URL.revokeObjectURL(videoURL);videoURL=URL.createObjectURL(f);$('sourceVideo').src=videoURL;$('sourceVideo').classList.remove('hidden');$('sourceVideo').onloadedmetadata=()=>{$('endTime').value=Math.min(15,$('sourceVideo').duration).toFixed(1);$('exportClip').disabled=false;};$('clipStatus').classList.add('hidden');$('clipDownload').classList.add('hidden');});
+$('setStart').onclick=()=>{$('startTime').value=$('sourceVideo').currentTime.toFixed(1)};
+$('setEnd').onclick=()=>{$('endTime').value=$('sourceVideo').currentTime.toFixed(1)};
+function status(id,msg,warn=false){$(id).textContent=msg;$(id).classList.remove('hidden');$(id).classList.toggle('warning',warn)}
+$('exportClip').onclick=async()=>{const v=$('sourceVideo'),s=Number($('startTime').value),e=Number($('endTime').value);if(!v.src)return;if(!(e>s)||s<0||e>v.duration){status('clipStatus','Rentang waktu tidak valid. Periksa waktu mulai dan selesai.',true);return}
+if(!v.captureStream&&!v.mozCaptureStream){status('clipStatus','Browser ini belum mendukung perekaman video. Coba Chrome terbaru.',true);return}
+const streamFn=v.captureStream||v.mozCaptureStream;const oldMuted=v.muted;v.muted=false;v.currentTime=s;await new Promise(r=>v.addEventListener('seeked',r,{once:true}));
+let stream;try{stream=streamFn.call(v)}catch(err){status('clipStatus','Tidak bisa mengambil stream video: '+err.message,true);return}
+let mime=['video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+let recorder;try{recorder=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(err){status('clipStatus','Perekam tidak tersedia: '+err.message,true);return}
+const chunks=[];recorder.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};recorder.onerror=ev=>status('clipStatus','Kesalahan perekaman.',true);
+recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});const url=URL.createObjectURL(blob);$('clipDownload').href=url;$('clipDownload').download=($('clipName').value.trim()||'global-ai-clip')+'.webm';$('clipDownload').classList.remove('hidden');$('clipDownload').textContent='⬇ Unduh klip ('+(blob.size/1048576).toFixed(1)+' MB)';status('clipStatus','Selesai. Periksa hasil video sebelum diunggah.');v.pause();v.muted=oldMuted;stream.getTracks().forEach(t=>t.stop());};
+v.muted=false;recorder.start(250);try{await v.play()}catch(err){recorder.stop();status('clipStatus','Tidak dapat memutar video. Tekan Play lalu coba lagi.',true);return}
+status('clipStatus','Sedang merekam bagian terpilih… Jangan pindah tab atau kunci layar.');const timer=setInterval(()=>{if(v.currentTime>=e||v.ended){clearInterval(timer);v.pause();if(recorder.state!=='inactive')recorder.stop()}},100);
+};
+$('posterFile').onchange=e=>{const f=e.target.files[0];if(!f)return;if(posterURL)URL.revokeObjectURL(posterURL);posterURL=URL.createObjectURL(f);posterImg=new Image();posterImg.onload=()=>{$('posterPreview').src=posterURL;$('posterPreview').classList.remove('hidden')};posterImg.src=posterURL;};
+$('makeVideo').onclick=()=>{const title=$('videoTitle').value.trim(),sub=$('videoSub').value.trim();if(!title){status('makerStatus','Isi teks utama terlebih dahulu.',true);return}
+const ratio=$('ratio').value;let w=ratio==='9:16'?720:ratio==='16:9'?1280:900,h=ratio==='9:16'?1280:ratio==='16:9'?720:900;const c=$('makerCanvas');c.width=w;c.height=h;c.classList.remove('hidden');const ctx=c.getContext('2d');const dur=Number($('duration').value)*1000;let start=performance.now(),rec;const stream=c.captureStream(30);const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+try{rec=new MediaRecorder(stream,mime?{mimeType:mime}:undefined)}catch(e){status('makerStatus','MediaRecorder tidak didukung browser ini.',true);return}
+let chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onstop=()=>{const blob=new Blob(chunks,{type:rec.mimeType||'video/webm'}),url=URL.createObjectURL(blob);$('makerDownload').href=url;$('makerDownload').classList.remove('hidden');$('makerDownload').textContent='⬇ Unduh video ('+(blob.size/1048576).toFixed(1)+' MB)';status('makerStatus','Video selesai dibuat. Silakan putar dan periksa hasilnya.');stream.getTracks().forEach(t=>t.stop())};rec.start(300);status('makerStatus','Sedang membuat video…');function frame(now){let p=Math.min(1,(now-start)/dur);const bg=ctx.createLinearGradient(0,0,w,h);bg.addColorStop(0,'#132d4b');bg.addColorStop(1,'#080f1c');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+if(posterImg&&posterImg.complete){const scale=Math.max(w/posterImg.width,h/posterImg.height),iw=posterImg.width*scale,ih=posterImg.height*scale;ctx.globalAlpha=.48;ctx.drawImage(posterImg,(w-iw)/2,(h-ih)/2,iw,ih);ctx.globalAlpha=1}
+ctx.fillStyle='rgba(5,12,23,.48)';ctx.fillRect(0,h*.27,w,h*.48);const size=Math.round(w*.065);ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff';ctx.font='bold '+size+'px system-ui';wrapText(ctx,title,w*.82,h*.48,size*1.3);ctx.fillStyle='#c9ddff';ctx.font=Math.round(w*.032)+'px system-ui';wrapText(ctx,sub,w*.82,h*.68,Math.round(w*.045));ctx.fillStyle='#8eb5ff';ctx.fillRect(w*.1,h*.88,w*.8*p,Math.max(5,h*.006));if(p<1)requestAnimationFrame(frame);else rec.stop()}requestAnimationFrame(frame);
+};
+function wrapText(ctx,text,maxWidth,y,lineH){if(!text)return;let words=text.split(/\s+/),line='',lines=[];for(const word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);let yy=y-(lines.length-1)*lineH/2;lines.forEach(l=>{ctx.fillText(l,ctx.canvas.width/2,yy);yy+=lineH})}
+$('makeCaption').onclick=()=>{let t=$('topic').value.trim();if(!t){$('captionResult').textContent='Masukkan topik video terlebih dahulu.';$('captionResult').classList.remove('hidden');return}let en=$('language').value==='en',p=$('platform').value;let title=en?`You Need to See This: ${t}!`:`Jangan Lewatkan Video ${t}!`;let desc=en?`Watch until the end and tell us what you think about ${t}. Follow for more videos!`:`Tonton sampai selesai dan tulis pendapatmu tentang ${t}. Ikuti untuk video menarik lainnya!`;let tags=['#Shorts','#Viral','#Trending','#FYP','#VideoViral','#Explore'];let out=`PLATFORM: ${p}\n\nTITLE:\n${title}\n\nDESCRIPTION:\n${desc}\n\nHASHTAGS:\n${tags.join(' ')}`;$('captionResult').textContent=out;$('captionResult').classList.remove('hidden');$('copyCaption').classList.remove('hidden')};
+$('copyCaption').onclick=async()=>{try{await navigator.clipboard.writeText($('captionResult').textContent);$('copyCaption').textContent='TERSALIN ✓'}catch(e){status('captionResult','Tidak bisa menyalin otomatis. Tekan lama teks lalu pilih Salin.',true)}};
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
